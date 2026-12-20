@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<task>
+    <description>邮件自动发送任务</description>              
+    <taskClass>routine.work.tools.auto_mail.AutoMail</taskClass>
+    <lastDate>2023-09-26 09:43:41</lastDate>       
+    <nextDate>2023-09-28 17:30:00</nextDate>       
+    <status>3</status>                             
+    <interval>3</interval>                         
+    <intervalType>day</intervalType>             
+    <resultInfo>ok</resultInfo>                    
+    <message>测试任务执行完毕：</message>             
+</task>

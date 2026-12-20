@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<operators>
+    <select>
+        <auto_tasks>
+            select *
+              from tf_l_auto_task a
+             where sysdate between a.start_date and a.end_date
+               and task_id = 17091510007
+               and sysdate &gt; next_date
+        </auto_tasks>
+        <mail_by_id>
+            select mail_subject as "subject",
+                   mail_to as "to",
+                   mail_cc as "cc",
+                   mail_call as "call",
+                   mail_content as "content",
+                   send_flag
+              from tf_l_auto_mail a
+             where a.task_id = :vtask_id
+        </mail_by_id>
+        <mail_files>
+            select file_name,file_sql,file_sheet,start_row,start_col,file_name_temp,sheet_name
+              from tf_l_auto_mail_file a
+             where a.task_id = :vtask_id
+               and nvl(sql_flag,'0') = '1'
+             order by file_name,file_sheet desc
+        </mail_files>
+        <mail_tables>
+            select file_sql
+              from tf_l_auto_mail_file a
+             where a.task_id = :vtask_id
+               and nvl(a.sql_flag,'0') = '2'
+        </mail_tables>
+    </select>
+    <update>
+        <update_result>
+            update tf_l_auto_task a
+               set a.last_date = a.this_date,
+                   a.this_date = sysdate,
+                   a.next_date = zrz_eval_date(:vinterval),
+                   a.rsrv_info1 = substr(:vsql_errm,1,200)
+             where a.task_id = :vtask_id
+        </update_result>
+    </update>
+</operators>

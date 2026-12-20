@@ -1,0 +1,29 @@
+description: 测试任务
+taskClass: routine.work.test.TestTask
+lastDate: '2025-08-29 20:00:00'
+nextDate: '2023-10-01 00:00:00'
+status: '1'
+interval: '1'
+intervalType: month
+resultInfo: ok
+# serialNumber: '18538008103'
+message: 测试任务执行完毕：
+# proc:
+# - base: '0'
+#   name: p_zrz_tmp
+#   inp:
+#   - type: number
+#     name: in_number
+#     value: '8'
+#   - type: varchar2
+#     name: in_day
+#     value: '2023-09-19'
+# - base: '0'
+#   name: p_zrz_tmp1
+#   inp:
+#   - type: number
+#     name: in_number
+#     value: '8'
+#   - type: varchar2
+#     name: in_day
+#     value: '2025-09-19'

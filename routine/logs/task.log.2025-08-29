@@ -1,0 +1,288 @@
+2025-08-29 21:02:36,317-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:03:19,978-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:03:55,749-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:04:16,014-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:04:16,045-yaml_serialize.py[line:  33]-  DEBUG: [test.yaml] lastDate:2023-09-19 16:52:06->2025-08-29 20:00:00
+2025-08-29 21:12:32,712-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:12:33,069- thread_pool.py[line:  63]-   INFO: 创建线程池
+2025-08-29 21:12:33,071-      status.py[line:  79]-  DEBUG: 数据库配置：EBase.WORK_WK_KAFKAACT
+2025-08-29 21:12:33,073-      status.py[line:  65]-  ERROR: Traceback (most recent call last):
+  File "E:\workspace\project\vscode\python\work\routine\common\task\status.py", line 61, in exec
+    self.callproc(proc)
+  File "E:\workspace\project\vscode\python\work\routine\common\task\status.py", line 80, in callproc
+    db = DatabaseFactory.create_connect(base)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 510, in create_connect
+    db.connect(base)
+  File "E:\workspace\project\vscode\python\work\routine\common\decorator.py", line 49, in wrapper
+    result = func(*args, **kwargs)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 210, in connect
+    self.work_db = cx_Oracle.connect(user, password, dns)
+cx_Oracle.DatabaseError: DPI-1047: Cannot locate a 64-bit Oracle Client library: "The specified module could not be found". See https://oracle.github.io/odpi/doc/installation.html#windows for help
+
+2025-08-29 21:12:33,074-        task.py[line:  75]-  ERROR: Traceback (most recent call last):
+  File "E:\workspace\project\vscode\python\work\routine\common\task\task.py", line 73, in run
+    nextStatus = self.current_status.exec(self.serialize)
+  File "E:\workspace\project\vscode\python\work\routine\common\task\status.py", line 408, in exec
+    serialize.modify_node('nextDate', task_model.new_next_data)
+  File "E:\workspace\project\vscode\python\work\routine\common\task\model.py", line 86, in new_next_data
+    next_date_arrow = self.next_date_by_db(sql)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 724, in iner
+    db = DatabaseFactory.create_connect(self.__base)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 510, in create_connect
+    db.connect(base)
+  File "E:\workspace\project\vscode\python\work\routine\common\decorator.py", line 49, in wrapper
+    result = func(*args, **kwargs)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 210, in connect
+    self.work_db = cx_Oracle.connect(user, password, dns)
+cx_Oracle.DatabaseError: DPI-1047: Cannot locate a 64-bit Oracle Client library: "The specified module could not be found". See https://oracle.github.io/odpi/doc/installation.html#windows for help
+
+2025-08-29 21:13:38,314-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:13:38,567- thread_pool.py[line:  63]-   INFO: 创建线程池
+2025-08-29 21:13:38,578-        test.py[line:  10]-   INFO: start test task
+2025-08-29 21:13:38,580-      status.py[line: 124]-  ERROR: Traceback (most recent call last):
+  File "E:\workspace\project\vscode\python\work\routine\common\task\status.py", line 120, in exec
+    task.start()
+  File "E:\workspace\project\vscode\python\work\routine\work\test.py", line 19, in start
+    f.result()
+  File "D:\soft\miniconda3\envs\work\lib\concurrent\futures\_base.py", line 437, in result
+    return self.__get_result()
+  File "D:\soft\miniconda3\envs\work\lib\concurrent\futures\_base.py", line 389, in __get_result
+    raise self._exception
+  File "D:\soft\miniconda3\envs\work\lib\concurrent\futures\thread.py", line 57, in run
+    result = self.fn(*self.args, **self.kwargs)
+TypeError: test_thread() missing 1 required positional argument: 'part'
+
+2025-08-29 21:13:38,582-        task.py[line:  75]-  ERROR: Traceback (most recent call last):
+  File "E:\workspace\project\vscode\python\work\routine\common\task\task.py", line 73, in run
+    nextStatus = self.current_status.exec(self.serialize)
+  File "E:\workspace\project\vscode\python\work\routine\common\task\status.py", line 408, in exec
+    serialize.modify_node('nextDate', task_model.new_next_data)
+  File "E:\workspace\project\vscode\python\work\routine\common\task\model.py", line 86, in new_next_data
+    next_date_arrow = self.next_date_by_db(sql)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 724, in iner
+    db = DatabaseFactory.create_connect(self.__base)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 510, in create_connect
+    db.connect(base)
+  File "E:\workspace\project\vscode\python\work\routine\common\decorator.py", line 49, in wrapper
+    result = func(*args, **kwargs)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 210, in connect
+    self.work_db = cx_Oracle.connect(user, password, dns)
+cx_Oracle.DatabaseError: DPI-1047: Cannot locate a 64-bit Oracle Client library: "The specified module could not be found". See https://oracle.github.io/odpi/doc/installation.html#windows for help
+
+2025-08-29 21:16:58,136-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:17:46,477-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:17:46,740- thread_pool.py[line:  63]-   INFO: 创建线程池
+2025-08-29 21:17:46,743-        test.py[line:  10]-   INFO: start test task
+2025-08-29 21:17:46,744-        test.py[line:  25]-   INFO: 线程0，sleep 0
+2025-08-29 21:17:46,745-        test.py[line:  25]-   INFO: 线程1，sleep 0
+2025-08-29 21:17:46,745-        test.py[line:  25]-   INFO: 线程2，sleep 0
+2025-08-29 21:17:46,745-        test.py[line:  25]-   INFO: 线程3，sleep 0
+2025-08-29 21:17:46,745-        test.py[line:  25]-   INFO: 线程4，sleep 0
+2025-08-29 21:17:47,760-        test.py[line:  25]-   INFO: 线程4，sleep 1
+2025-08-29 21:17:47,760-        test.py[line:  25]-   INFO: 线程3，sleep 1
+2025-08-29 21:17:47,760-        test.py[line:  25]-   INFO: 线程2，sleep 1
+2025-08-29 21:17:47,760-        test.py[line:  25]-   INFO: 线程1，sleep 1
+2025-08-29 21:17:47,761-        test.py[line:  25]-   INFO: 线程0，sleep 1
+2025-08-29 21:17:48,766-        test.py[line:  25]-   INFO: 线程1，sleep 2
+2025-08-29 21:17:48,767-        test.py[line:  25]-   INFO: 线程0，sleep 2
+2025-08-29 21:17:48,767-        test.py[line:  25]-   INFO: 线程2，sleep 2
+2025-08-29 21:17:48,767-        test.py[line:  25]-   INFO: 线程3，sleep 2
+2025-08-29 21:17:48,767-        test.py[line:  25]-   INFO: 线程4，sleep 2
+2025-08-29 21:17:49,777-        test.py[line:  25]-   INFO: 线程4，sleep 3
+2025-08-29 21:17:49,777-        test.py[line:  25]-   INFO: 线程3，sleep 3
+2025-08-29 21:17:49,777-        test.py[line:  25]-   INFO: 线程2，sleep 3
+2025-08-29 21:17:49,778-        test.py[line:  25]-   INFO: 线程0，sleep 3
+2025-08-29 21:17:49,778-        test.py[line:  25]-   INFO: 线程1，sleep 3
+2025-08-29 21:17:50,791-        test.py[line:  25]-   INFO: 线程1，sleep 4
+2025-08-29 21:17:50,791-        test.py[line:  25]-   INFO: 线程2，sleep 4
+2025-08-29 21:17:50,791-        test.py[line:  25]-   INFO: 线程3，sleep 4
+2025-08-29 21:17:50,793-        test.py[line:  25]-   INFO: 线程4，sleep 4
+2025-08-29 21:17:50,793-        test.py[line:  25]-   INFO: 线程0，sleep 4
+2025-08-29 21:17:51,805-        test.py[line:  25]-   INFO: 线程0，sleep 5
+2025-08-29 21:17:51,805-        test.py[line:  25]-   INFO: 线程4，sleep 5
+2025-08-29 21:17:51,805-        test.py[line:  25]-   INFO: 线程2，sleep 5
+2025-08-29 21:17:51,805-        test.py[line:  25]-   INFO: 线程1，sleep 5
+2025-08-29 21:17:51,805-        test.py[line:  25]-   INFO: 线程3，sleep 5
+2025-08-29 21:17:52,818-        test.py[line:  25]-   INFO: 线程3，sleep 6
+2025-08-29 21:17:52,819-        test.py[line:  25]-   INFO: 线程1，sleep 6
+2025-08-29 21:17:52,819-        test.py[line:  25]-   INFO: 线程4，sleep 6
+2025-08-29 21:17:52,819-        test.py[line:  25]-   INFO: 线程0，sleep 6
+2025-08-29 21:17:52,819-        test.py[line:  25]-   INFO: 线程2，sleep 6
+2025-08-29 21:17:53,827-        test.py[line:  25]-   INFO: 线程2，sleep 7
+2025-08-29 21:17:53,827-        test.py[line:  25]-   INFO: 线程4，sleep 7
+2025-08-29 21:17:53,828-        test.py[line:  25]-   INFO: 线程1，sleep 7
+2025-08-29 21:17:53,828-        test.py[line:  25]-   INFO: 线程3，sleep 7
+2025-08-29 21:17:53,828-        test.py[line:  25]-   INFO: 线程0，sleep 7
+2025-08-29 21:17:54,836-        test.py[line:  25]-   INFO: 线程3，sleep 8
+2025-08-29 21:17:54,836-        test.py[line:  25]-   INFO: 线程0，sleep 8
+2025-08-29 21:17:54,836-        test.py[line:  25]-   INFO: 线程2，sleep 8
+2025-08-29 21:17:54,836-        test.py[line:  25]-   INFO: 线程4，sleep 8
+2025-08-29 21:17:54,836-        test.py[line:  25]-   INFO: 线程1，sleep 8
+2025-08-29 21:17:55,845-        test.py[line:  25]-   INFO: 线程1，sleep 9
+2025-08-29 21:17:55,845-        test.py[line:  25]-   INFO: 线程2，sleep 9
+2025-08-29 21:17:55,846-        test.py[line:  25]-   INFO: 线程0，sleep 9
+2025-08-29 21:17:55,846-        test.py[line:  25]-   INFO: 线程3，sleep 9
+2025-08-29 21:17:55,846-        test.py[line:  25]-   INFO: 线程4，sleep 9
+2025-08-29 21:17:56,859-        test.py[line:  25]-   INFO: 线程4，sleep 10
+2025-08-29 21:17:56,860-        test.py[line:  25]-   INFO: 线程0，sleep 10
+2025-08-29 21:17:56,860-        test.py[line:  25]-   INFO: 线程2，sleep 10
+2025-08-29 21:17:56,861-        test.py[line:  25]-   INFO: 线程1，sleep 10
+2025-08-29 21:17:56,861-        test.py[line:  25]-   INFO: 线程3，sleep 10
+2025-08-29 21:17:57,871-        test.py[line:  25]-   INFO: 线程3，sleep 11
+2025-08-29 21:17:57,871-        test.py[line:  25]-   INFO: 线程1，sleep 11
+2025-08-29 21:17:57,871-        test.py[line:  25]-   INFO: 线程0，sleep 11
+2025-08-29 21:17:57,871-        test.py[line:  25]-   INFO: 线程4，sleep 11
+2025-08-29 21:17:57,871-        test.py[line:  25]-   INFO: 线程2，sleep 11
+2025-08-29 21:17:58,882-        test.py[line:  25]-   INFO: 线程2，sleep 12
+2025-08-29 21:17:58,882-        test.py[line:  25]-   INFO: 线程0，sleep 12
+2025-08-29 21:17:58,882-        test.py[line:  25]-   INFO: 线程1，sleep 12
+2025-08-29 21:17:58,882-        test.py[line:  25]-   INFO: 线程3，sleep 12
+2025-08-29 21:17:58,882-        test.py[line:  25]-   INFO: 线程4，sleep 12
+2025-08-29 21:17:59,888-        test.py[line:  25]-   INFO: 线程4，sleep 13
+2025-08-29 21:17:59,889-        test.py[line:  25]-   INFO: 线程1，sleep 13
+2025-08-29 21:17:59,889-        test.py[line:  25]-   INFO: 线程0，sleep 13
+2025-08-29 21:17:59,890-        test.py[line:  25]-   INFO: 线程2，sleep 13
+2025-08-29 21:17:59,890-        test.py[line:  25]-   INFO: 线程3，sleep 13
+2025-08-29 21:18:00,897-        test.py[line:  25]-   INFO: 线程2，sleep 14
+2025-08-29 21:18:00,897-        test.py[line:  25]-   INFO: 线程3，sleep 14
+2025-08-29 21:18:00,897-        test.py[line:  25]-   INFO: 线程1，sleep 14
+2025-08-29 21:18:00,898-        test.py[line:  25]-   INFO: 线程4，sleep 14
+2025-08-29 21:18:00,898-        test.py[line:  25]-   INFO: 线程0，sleep 14
+2025-08-29 21:18:01,902-        test.py[line:  25]-   INFO: 线程4，sleep 15
+2025-08-29 21:18:01,903-        test.py[line:  25]-   INFO: 线程1，sleep 15
+2025-08-29 21:18:01,903-        test.py[line:  25]-   INFO: 线程3，sleep 15
+2025-08-29 21:18:01,903-        test.py[line:  25]-   INFO: 线程2，sleep 15
+2025-08-29 21:18:01,903-        test.py[line:  25]-   INFO: 线程0，sleep 15
+2025-08-29 21:18:02,913-        test.py[line:  25]-   INFO: 线程0，sleep 16
+2025-08-29 21:18:02,913-        test.py[line:  25]-   INFO: 线程2，sleep 16
+2025-08-29 21:18:02,913-        test.py[line:  25]-   INFO: 线程1，sleep 16
+2025-08-29 21:18:02,913-        test.py[line:  25]-   INFO: 线程4，sleep 16
+2025-08-29 21:18:02,913-        test.py[line:  25]-   INFO: 线程3，sleep 16
+2025-08-29 21:18:03,920-        test.py[line:  25]-   INFO: 线程3，sleep 17
+2025-08-29 21:18:03,920-        test.py[line:  25]-   INFO: 线程4，sleep 17
+2025-08-29 21:18:03,920-        test.py[line:  25]-   INFO: 线程2，sleep 17
+2025-08-29 21:18:03,920-        test.py[line:  25]-   INFO: 线程0，sleep 17
+2025-08-29 21:18:03,920-        test.py[line:  25]-   INFO: 线程1，sleep 17
+2025-08-29 21:18:04,929-        test.py[line:  25]-   INFO: 线程1，sleep 18
+2025-08-29 21:18:04,929-        test.py[line:  25]-   INFO: 线程2，sleep 18
+2025-08-29 21:18:04,930-        test.py[line:  25]-   INFO: 线程0，sleep 18
+2025-08-29 21:18:04,930-        test.py[line:  25]-   INFO: 线程4，sleep 18
+2025-08-29 21:18:04,930-        test.py[line:  25]-   INFO: 线程3，sleep 18
+2025-08-29 21:18:05,933-        test.py[line:  25]-   INFO: 线程4，sleep 19
+2025-08-29 21:18:05,933-        test.py[line:  25]-   INFO: 线程2，sleep 19
+2025-08-29 21:18:05,933-        test.py[line:  25]-   INFO: 线程1，sleep 19
+2025-08-29 21:18:05,933-        test.py[line:  25]-   INFO: 线程0，sleep 19
+2025-08-29 21:18:05,948-        test.py[line:  25]-   INFO: 线程3，sleep 19
+2025-08-29 21:18:06,942-        test.py[line:  25]-   INFO: 线程0，sleep 20
+2025-08-29 21:18:06,942-        test.py[line:  25]-   INFO: 线程1，sleep 20
+2025-08-29 21:18:06,942-        test.py[line:  25]-   INFO: 线程2，sleep 20
+2025-08-29 21:18:06,942-        test.py[line:  25]-   INFO: 线程4，sleep 20
+2025-08-29 21:18:06,957-        test.py[line:  25]-   INFO: 线程3，sleep 20
+2025-08-29 21:18:07,946-        test.py[line:  25]-   INFO: 线程1，sleep 21
+2025-08-29 21:18:07,947-        test.py[line:  25]-   INFO: 线程0，sleep 21
+2025-08-29 21:18:07,962-        test.py[line:  25]-   INFO: 线程3，sleep 21
+2025-08-29 21:18:07,962-        test.py[line:  25]-   INFO: 线程4，sleep 21
+2025-08-29 21:18:07,962-        test.py[line:  25]-   INFO: 线程2，sleep 21
+2025-08-29 21:18:08,956-        test.py[line:  25]-   INFO: 线程0，sleep 22
+2025-08-29 21:18:08,956-        test.py[line:  25]-   INFO: 线程1，sleep 22
+2025-08-29 21:18:08,971-        test.py[line:  25]-   INFO: 线程4，sleep 22
+2025-08-29 21:18:08,971-        test.py[line:  25]-   INFO: 线程3，sleep 22
+2025-08-29 21:18:08,971-        test.py[line:  25]-   INFO: 线程2，sleep 22
+2025-08-29 21:18:09,961-        test.py[line:  25]-   INFO: 线程1，sleep 23
+2025-08-29 21:18:09,963-        test.py[line:  25]-   INFO: 线程0，sleep 23
+2025-08-29 21:18:09,977-        test.py[line:  25]-   INFO: 线程2，sleep 23
+2025-08-29 21:18:09,978-        test.py[line:  25]-   INFO: 线程3，sleep 23
+2025-08-29 21:18:09,978-        test.py[line:  25]-   INFO: 线程4，sleep 23
+2025-08-29 21:18:10,970-        test.py[line:  25]-   INFO: 线程0，sleep 24
+2025-08-29 21:18:10,971-        test.py[line:  25]-   INFO: 线程1，sleep 24
+2025-08-29 21:18:10,987-        test.py[line:  25]-   INFO: 线程4，sleep 24
+2025-08-29 21:18:10,987-        test.py[line:  25]-   INFO: 线程3，sleep 24
+2025-08-29 21:18:10,987-        test.py[line:  25]-   INFO: 线程2，sleep 24
+2025-08-29 21:18:11,978-        test.py[line:  25]-   INFO: 线程1，sleep 25
+2025-08-29 21:18:11,979-        test.py[line:  25]-   INFO: 线程0，sleep 25
+2025-08-29 21:18:11,995-        test.py[line:  25]-   INFO: 线程2，sleep 25
+2025-08-29 21:18:11,995-        test.py[line:  25]-   INFO: 线程3，sleep 25
+2025-08-29 21:18:11,995-        test.py[line:  25]-   INFO: 线程4，sleep 25
+2025-08-29 21:18:12,984-        test.py[line:  25]-   INFO: 线程1，sleep 26
+2025-08-29 21:18:12,985-        test.py[line:  25]-   INFO: 线程0，sleep 26
+2025-08-29 21:18:13,000-        test.py[line:  25]-   INFO: 线程2，sleep 26
+2025-08-29 21:18:13,000-        test.py[line:  25]-   INFO: 线程4，sleep 26
+2025-08-29 21:18:13,001-        test.py[line:  25]-   INFO: 线程3，sleep 26
+2025-08-29 21:18:13,994-        test.py[line:  25]-   INFO: 线程0，sleep 27
+2025-08-29 21:18:13,995-        test.py[line:  25]-   INFO: 线程1，sleep 27
+2025-08-29 21:18:14,010-        test.py[line:  25]-   INFO: 线程3，sleep 27
+2025-08-29 21:18:14,010-        test.py[line:  25]-   INFO: 线程4，sleep 27
+2025-08-29 21:18:14,011-        test.py[line:  25]-   INFO: 线程2，sleep 27
+2025-08-29 21:18:24,220- thread_pool.py[line:  63]-   INFO: 创建线程池
+2025-08-29 21:18:24,273-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:18:27,886-    database.py[line: 443]-   INFO: 创建OceanBase连接池
+2025-08-29 21:18:28,157- thread_pool.py[line:  63]-   INFO: 创建线程池
+2025-08-29 21:18:28,161-        test.py[line:  10]-   INFO: start test task
+2025-08-29 21:18:28,162-        test.py[line:  25]-   INFO: 线程0，sleep 0
+2025-08-29 21:18:28,162-        test.py[line:  25]-   INFO: 线程1，sleep 0
+2025-08-29 21:18:28,162-        test.py[line:  25]-   INFO: 线程2，sleep 0
+2025-08-29 21:18:28,162-        test.py[line:  25]-   INFO: 线程3，sleep 0
+2025-08-29 21:18:28,162-        test.py[line:  25]-   INFO: 线程4，sleep 0
+2025-08-29 21:18:29,178-        test.py[line:  25]-   INFO: 线程4，sleep 1
+2025-08-29 21:18:29,178-        test.py[line:  25]-   INFO: 线程2，sleep 1
+2025-08-29 21:18:29,178-        test.py[line:  25]-   INFO: 线程1，sleep 1
+2025-08-29 21:18:29,179-        test.py[line:  25]-   INFO: 线程0，sleep 1
+2025-08-29 21:18:29,179-        test.py[line:  25]-   INFO: 线程3，sleep 1
+2025-08-29 21:18:30,181-        test.py[line:  25]-   INFO: 线程0，sleep 2
+2025-08-29 21:18:30,181-        test.py[line:  25]-   INFO: 线程2，sleep 2
+2025-08-29 21:18:30,181-        test.py[line:  25]-   INFO: 线程4，sleep 2
+2025-08-29 21:18:30,181-        test.py[line:  25]-   INFO: 线程1，sleep 2
+2025-08-29 21:18:30,198-        test.py[line:  25]-   INFO: 线程3，sleep 2
+2025-08-29 21:18:31,188-        test.py[line:  25]-   INFO: 线程4，sleep 3
+2025-08-29 21:18:31,188-        test.py[line:  25]-   INFO: 线程1，sleep 3
+2025-08-29 21:18:31,189-        test.py[line:  25]-   INFO: 线程0，sleep 3
+2025-08-29 21:18:31,189-        test.py[line:  25]-   INFO: 线程2，sleep 3
+2025-08-29 21:18:31,205-        test.py[line:  25]-   INFO: 线程3，sleep 3
+2025-08-29 21:18:32,196-        test.py[line:  25]-   INFO: 线程0，sleep 4
+2025-08-29 21:18:32,197-        test.py[line:  25]-   INFO: 线程2，sleep 4
+2025-08-29 21:18:32,197-        test.py[line:  25]-   INFO: 线程4，sleep 4
+2025-08-29 21:18:32,197-        test.py[line:  25]-   INFO: 线程1，sleep 4
+2025-08-29 21:18:32,211-        test.py[line:  25]-   INFO: 线程3，sleep 4
+2025-08-29 21:18:33,205-        test.py[line:  25]-   INFO: 线程4，sleep 5
+2025-08-29 21:18:33,205-        test.py[line:  25]-   INFO: 线程1，sleep 5
+2025-08-29 21:18:33,205-        test.py[line:  25]-   INFO: 线程0，sleep 5
+2025-08-29 21:18:33,205-        test.py[line:  25]-   INFO: 线程2，sleep 5
+2025-08-29 21:18:33,222-        test.py[line:  25]-   INFO: 线程3，sleep 5
+2025-08-29 21:18:34,216-        test.py[line:  25]-   INFO: 线程2，sleep 6
+2025-08-29 21:18:34,216-        test.py[line:  25]-   INFO: 线程0，sleep 6
+2025-08-29 21:18:34,216-        test.py[line:  25]-   INFO: 线程4，sleep 6
+2025-08-29 21:18:34,216-        test.py[line:  25]-   INFO: 线程1，sleep 6
+2025-08-29 21:18:34,232-        test.py[line:  25]-   INFO: 线程3，sleep 6
+2025-08-29 21:18:35,223-        test.py[line:  25]-   INFO: 线程4，sleep 7
+2025-08-29 21:18:35,223-        test.py[line:  25]-   INFO: 线程1，sleep 7
+2025-08-29 21:18:35,224-        test.py[line:  25]-   INFO: 线程2，sleep 7
+2025-08-29 21:18:35,224-        test.py[line:  25]-   INFO: 线程0，sleep 7
+2025-08-29 21:18:35,239-        test.py[line:  25]-   INFO: 线程3，sleep 7
+2025-08-29 21:18:36,229-        test.py[line:  25]-   INFO: 线程0，sleep 8
+2025-08-29 21:18:36,229-        test.py[line:  25]-   INFO: 线程2，sleep 8
+2025-08-29 21:18:36,229-        test.py[line:  25]-   INFO: 线程4，sleep 8
+2025-08-29 21:18:36,229-        test.py[line:  25]-   INFO: 线程1，sleep 8
+2025-08-29 21:18:36,246-        test.py[line:  25]-   INFO: 线程3，sleep 8
+2025-08-29 21:18:37,236-        test.py[line:  25]-   INFO: 线程1，sleep 9
+2025-08-29 21:18:37,236-        test.py[line:  25]-   INFO: 线程2，sleep 9
+2025-08-29 21:18:37,238-        test.py[line:  25]-   INFO: 线程0，sleep 9
+2025-08-29 21:18:37,238-        test.py[line:  25]-   INFO: 线程4，sleep 9
+2025-08-29 21:18:37,253-        test.py[line:  25]-   INFO: 线程3，sleep 9
+2025-08-29 21:18:38,262-        test.py[line:  21]-   INFO: end test task
+2025-08-29 21:18:38,271-        task.py[line:  75]-  ERROR: Traceback (most recent call last):
+  File "E:\workspace\project\vscode\python\work\routine\common\task\task.py", line 73, in run
+    nextStatus = self.current_status.exec(self.serialize)
+  File "E:\workspace\project\vscode\python\work\routine\common\task\status.py", line 384, in exec
+    serialize.modify_node('nextDate', task_model.new_next_data)
+  File "E:\workspace\project\vscode\python\work\routine\common\task\model.py", line 86, in new_next_data
+    next_date_arrow = self.next_date_by_db(sql)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 724, in iner
+    db = DatabaseFactory.create_connect(self.__base)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 510, in create_connect
+    db.connect(base)
+  File "E:\workspace\project\vscode\python\work\routine\common\decorator.py", line 49, in wrapper
+    result = func(*args, **kwargs)
+  File "E:\workspace\project\vscode\python\work\routine\common\database.py", line 210, in connect
+    self.work_db = cx_Oracle.connect(user, password, dns)
+cx_Oracle.DatabaseError: DPI-1047: Cannot locate a 64-bit Oracle Client library: "The specified module could not be found". See https://oracle.github.io/odpi/doc/installation.html#windows for help
+

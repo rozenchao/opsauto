@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<task>
+    <description>每日一句小任务</description>              
+    <class>routine.work.service.sentence.Sentence</class>
+    <lastDate>2023-10-11 00:30:07</lastDate>       
+    <nextDate>2023-10-12 00:30:00</nextDate>       
+    <status>1</status>                             
+    <interval>1</interval>                         
+    <intervalType>day</intervalType>             
+    <resultInfo>ok</resultInfo>
+    <serialNumber>18538008103</serialNumber>                     
+    <message>每日一句小任务执行完毕：</message>
+</task>

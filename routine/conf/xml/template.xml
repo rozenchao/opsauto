@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<task>
+    <description>测试任务</description>              <!-- 任务描述 -->
+    <class>work.routine.Test1</class>              <!-- 任务需要执行的类程序，为空则不执行，该类需要继承work.routine.RoutineWork，并重写start方法，start方法中编写需要执行的逻辑 -->
+    <lastDate>2019-01-09 17:12:33</lastDate>       <!-- 上次执行时间 -->
+    <nextDate>2050-02-01 00:00:00</nextDate>       <!-- 下次执行时间 -->
+    <status>3</status>                             <!-- 执行状态 对应关系参考文件末尾。1是自动，3是手动  -->
+    <interval>1</interval>                         <!-- 时间间隔量，比如intervalType配置为day，interval配置为1，则表示每隔1天执行一次。 如果支撑不了时间要求intervalType可配置成define,可参考discntValid.xml -->
+    <intervalType>month</intervalType>             <!-- 时间间隔类型 包含day month minute define -->
+    <resultInfo>ok</resultInfo>                    <!-- 执行结果 -->
+    <serialNumber></serialNumber>       <!-- 短信通知号码 可不配置-->
+    <message>测试任务执行完毕：</message>             <!-- 短信内容为 message + resultInfo -->
+    <proc>                                         <!-- 存储过程配置，存储过程会在类方法执行前执行 -->
+        <base>0</base>                             <!-- 数据库连接，见配置文件settings.py-->
+        <name>p_zrz_tmp</name>                     <!-- 存储过程名称 -->
+        <in>                                       <!-- 入参，顺序要与存储过程参数定义顺序相同 -->
+            <type>number</type>                    <!-- 参数类型，目前只支持number和varchar2 -->
+            <name>in_number</name>                 <!-- 入参名称 -->
+            <value>8</value>                       <!-- 入参值，目前不支撑动态传参 -->
+        </in>
+        <in>
+            <type>varchar2</type>
+            <name>in_day</name>
+            <value>2020-11-30</value>
+        </in>
+        <out>                                      <!-- 出参，顺序要与存储过程参数定义顺序相同 -->
+            <type>number</type>                    <!-- 参数类型，目前只支持number和varchar2 -->
+            <name>on_code</name>                   <!-- 出参名称 -->
+            <value>9</value>                       <!-- 出参预期值，可不填写，填写后程序会拿存储过程执行结果与预期值做比较，如不相同，会抛出异常 -->
+        </out>
+        <out>
+            <type>varchar2</type>
+            <name>ov_info</name>
+        </out>
+    </proc>
+    <excel name="第一个excel文件">                           <!-- excel配置 -->
+        <template>测试.xlsx</template>                      <!-- excel模板，只支持xlsx文档，支撑动态名称 -->
+        <fileName>测试-{last_day}.xlsx</fileName>             <!-- excel文件名称 可替换字符串见文件结尾 -->
+        <sheet name="有图表">                                <!-- sheet页配置 -->
+            <index>0</index>                                <!-- sheet页索引，从0开始 -->
+            <sql>select 20 from dual</sql>                  <!-- 提取数据sql -->
+            <base>0</base>                                  <!-- 连接数据库，默认为0 对应关系参考文件末尾 -->
+            <cell>B2</cell>                                 <!-- 数据起始位置 -->
+        </sheet>
+        <sheet name="无图表">
+            <index>1</index>
+            <sheetName>哈哈</sheetName>                    <!-- sheet页名称，支撑动态名称，sheet页有图表里不能设置该项，否则图表格式会被覆盖掉 -->
+            <sql>select 30 from dual</sql>
+            <cell>B2</cell>
+        </sheet>
+    </excel>
+    <excel name="第二个excel文件">                           <!-- 第二个excel文件 -->
+        <template>测试.xlsx</template>
+        <fileName>测试-{this_day}.xlsx</fileName>
+        <sheet>
+            <index>0</index>
+            <sheetName>呵呵</sheetName>
+            <sql>select 40 from dual</sql>
+            <cell>B2</cell>
+        </sheet>
+        <chart>  <!--添加曲线图-->
+            <index>0</index>    <!--添加曲线图的sheet页索引-->
+            <cell>D6</cell>     <!--曲线图左上角的单元格-->
+            <title>降欠回收</title>    <!--标题-->
+            <yTitle>金额（单位：元）</yTitle>    <!--Y轴标题-->
+            <xTitle>日期</xTitle>               <!--X轴标题-->
+            <width>30</width>            <!--图表宽度-->
+            <height>10</height>          <!--图表高度-->
+            <data>                      <!--图表数据所在的范围-->
+                <min_row>2</min_row>    <!--最小行数-->
+                <max_row>3</max_row>    <!--最大行数-->
+                <min_col>2</min_col>    <!--最小列数  包含序列名称-->
+                <max_col>33</max_col>   <!--最大列数-->
+            </data>
+            <categorie>                 <!--X轴值范围-->
+                <min_row>1</min_row>    <!--最小行数-->
+                <max_row>1</max_row>    <!--最大行数  一般和最小行数一样,因为序列只有一行-->
+                <min_col>3</min_col>    <!--最小列数-->
+                <max_col>33</max_col>   <!--最大列数-->
+            </categorie>
+        </chart>
+    </excel>
+    <csv name = 'CSV文件'>          <!-- 数据量较大的文件使用excel文件导出会报错，可以使用csv导出-->
+        <fileName>递延明细{last_cycle}.csv</fileName>
+        <sql>
+            select 20 as 列名 from dual
+        </sql>
+        <base>1</base>
+    </csv>
+    <mail>                                                  <!-- 邮件配置 -->
+        <subject>{this_day}任务</subject>                    <!-- 邮件主题，支撑动态名称 -->
+        <to>zhaoruzhen@mail01.huawei.com</to>           <!-- 发送人员，多个以英文逗号间隔 -->
+        <cc>zhaoruzhen@mail01.huawei.com</cc>               <!-- 抄送人员，多个以英文逗号间隔 -->
+        <call>各位好：</call>                               <!-- 邮件称呼 -->
+        <content>                                           <!-- 邮件正文，支持根据sql生成邮件内容，程序会将{count}的内容根据<count>的配置执行结果进行替换 -->
+                附件是今天的任务信息，请查收！&lt;br&gt;         <!-- 正文换行需要使用html换行符，在xml中，大于号和小于号需要进行转义，小于号是&lt;，大于号是&gt; -->
+                共计{count}个任务。                           <!-- 正文中可自定义变量，变量取值通过定义与变量名相同标签进行取值，见下方count标签 -->
+        </content>
+        <count>
+            <sql>select count(1) from dual</sql>             <!-- 结果替换<content>内对应的内容，sql语句结果第一列第一行 -->
+            <base>0</base>                                   <!-- 数据库连接，默认为0-->
+        </count>
+        <table>
+            <explain>测试表格说明</explain>                                              <!--邮件正文表格，可添加多个表格 -->
+            <sql>
+                select 123 as 测试 from dual
+            </sql>
+            <base>0</base>
+        </table>
+        <file>测试-{last_day}.xlsx,测试-{this_day}.xlsx</file>    <!-- 附件 -->
+        <zip>1</zip>                                         <!-- 将附件压缩成一个文件，不配置则不进行压缩 -->
+        <zippwd>1</zippwd>                                 <!-- 压缩包是否添加解压密码 1则添加 不设置该项或其他值则不添加 -->
+        <pwdNumber>18538008103</pwdNumber>                 <!-- 解压密码通过短信通知的号码 -->
+        <zipFile>压缩-{this_day}.zip</zipFile>                <!-- 压缩后文件名称，不配置时默认当前系统时间是文件名称 -->
+    </mail>
+</task>
+
+
+<!--
+动态名称使用 日期替换字符
+this_cycle 当月 yyyymm,
+last_cycle 上一月 yyyymm,
+this_day   当天 yyyymmdd,
+last_day  上一天 yyyymmdd,
+this_month  当月 mm,
+last_month 上一月 mm,
+last_month2 上两月 mm,
+this_minute 当前分钟 yyyymmddhh24mi
+
+#数据库连接，对应类DataBase中的BASEINFO
+WORK_WK_KAFKAACT = 0  # 默认连接,短信发送时也是连接的这个用户,不要修改
+WORK_WK_HAACTDB1 = 1  # BSS账务一库
+WORK_WK_HAACTDB2 = 2  # BSS账务二库
+WORK_WK_HABILDB1 = 3  # 计费库
+HWBILLING_KAFKAACT = 4
+WORK_TEST_KAFKAACT = 5  # 卡夫卡测试用户
+UCR_CEN1_SRBZ = 6  # 收入保障数据库
+TORES_MSS_MSSDB = 7  # 沃销售数据所在数据库
+UOP_STA_CEN_HASTADB1 = 8  # 统计库
+
+#任务处理状态
+READY_OK = '0'        #准备中         如果当前时间大于next_date时，会自动执行
+DEAL_SUCCESS = '1'    #执行成功       如果当前时间大于next_date时，会自动执行
+DEAL_HANDEL = '3'     #手工执行
+DEALING = '9'         #正在执行中
+-->

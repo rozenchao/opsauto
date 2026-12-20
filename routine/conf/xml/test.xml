@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<task>
+    <description>测试任务</description>              
+    <taskClass>routine.work.test.TestTask</taskClass>
+    <lastDate>2023-09-19 16:52:06</lastDate>       
+    <nextDate>2023-10-01 00:00:00</nextDate>       
+    <status>1</status>                             
+    <interval>1</interval>                         
+    <intervalType>month</intervalType>             
+    <resultInfo>ok</resultInfo>                    
+    <serialNumber>18538008103</serialNumber>       
+    <message>测试任务执行完毕：</message>             
+    <proc>                                         
+        <base>0</base>                             
+        <name>p_zrz_tmp</name>                     
+        <inp>                                       
+            <type>number</type>                    
+            <name>in_number</name>                 
+            <value>8</value>                       
+        </inp>
+        <inp>
+            <type>varchar2</type>
+            <name>in_day</name>
+            <value>2020-11-30</value>
+        </inp>
+        <outp>                                      
+            <type>number</type>                    
+            <name>on_code</name>                   
+            <value>9</value>                       
+        </outp>
+        <outp>
+            <type>varchar2</type>
+            <name>ov_info</name>
+        </outp>
+    </proc>
+    <excel name="第一个excel文件">                           
+        <template>测试.xlsx</template>                      
+        <fileName>测试-{last_day}.xlsx</fileName>             
+        <sheet name="有图表">                                
+            <index>0</index>                                
+            <sql>select 20 from dual</sql>                  
+            <base>0</base>                                  
+            <cell>B2</cell>                                 
+        </sheet>
+        <sheet name="无图表">
+            <index>1</index>
+            <sheetName>哈哈</sheetName>                    
+            <sql>select 30 from dual</sql>
+            <cell>B2</cell>
+        </sheet>
+        <chart>
+            <index>2</index>    
+            <cell>D6</cell>     
+            <title>调账（单位：元）</title>    
+            <title_y>金额（单位：元）</title_y>    
+            <title_x>日期</title_x>               
+            <width>30</width>            
+            <height>10</height>          
+            <data>                      
+                <min_row>2</min_row>    
+                <max_row>3</max_row>    
+                <min_col>2</min_col>    
+                <max_col>33</max_col>   
+            </data>
+            <categorie>                 
+                <min_row>1</min_row>    
+                <max_row>1</max_row>    
+                <min_col>3</min_col>    
+                <max_col>33</max_col>   
+            </categorie>
+        </chart>
+    </excel>
+    <excel name="第二个excel文件">                           
+        <template>测试.xlsx</template>
+        <fileName>测试-{this_day}.xlsx</fileName>
+        <sheet>
+            <index>0</index>
+            <sheetName>呵呵</sheetName>
+            <sql>select 40 from dual</sql>
+            <cell>B2</cell>
+        </sheet>
+        <chart>  
+            <index>0</index>    
+            <cell>D6</cell>     
+            <title>降欠回收</title>    
+            <yTitle>金额（单位：元）</yTitle>    
+            <xTitle>日期</xTitle>               
+            <width>30</width>            
+            <height>10</height>          
+            <data>                      
+                <min_row>2</min_row>    
+                <max_row>3</max_row>    
+                <min_col>2</min_col>    
+                <max_col>33</max_col>   
+            </data>
+            <categorie>                 
+                <min_row>1</min_row>    
+                <max_row>1</max_row>    
+                <min_col>3</min_col>    
+                <max_col>33</max_col>   
+            </categorie>
+        </chart>
+    </excel>
+    <csv name="CSV文件">          
+        <fileName>递延明细{last_cycle}.csv</fileName>
+        <sql>
+            select 20 as 列名 from dual
+        </sql>
+        <base>0</base>
+    </csv>
+    <mail>                                                  
+        <subject>{this_day}任务</subject>                    
+        <to>zhaoruzhen@mail01.huawei.com</to>           
+        <cc />               
+        <call>各位好：</call>                               
+        <content>                                           
+                附件是今天的任务信息，请查收！&lt;br&gt;         
+                共计{count}个任务。                           
+        </content>
+        <count>
+            <sql>select count(1) from dual</sql>             
+            <base>0</base>                                   
+        </count>
+        <table>       
+            <explain>测试表格：</explain>                                       
+            <sql>
+                select 123 as 测试 from dual
+            </sql>
+            <base>0</base>
+        </table>
+        <file>测试-{last_day}.xlsx,测试-{this_day}.xlsx</file>    
+        <zip>1</zip>                                         
+        <zippwd>1</zippwd>                                 
+        <pwdNumber>18538008103</pwdNumber>                 
+        <zipFile>压缩-{this_day}.zip</zipFile>                
+    </mail>
+</task>

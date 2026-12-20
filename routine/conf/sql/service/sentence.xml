@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<operators>
+    <select>
+    </select>
+    <update>
+        <delete_old>
+            delete tf_l_bill_sentence where dateline = :dateline
+        </delete_old>
+        <insert_new>
+            insert into tf_l_bill_sentence values(:dateline, :sid, :tts, :content, :note, :fenxiang_img, :img_data)
+        </insert_new>
+        <delete_history>
+            delete tf_l_bill_sentence where dateline &lt; to_char(sysdate-7,'yyyy-mm-dd')
+        </delete_history>
+    </update>
+</operators>

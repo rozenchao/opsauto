@@ -1,0 +1,70 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>${titleName}</title>
+    <style type="text/css">
+    	body{
+				font-family:"微软雅黑", "Arial Unicode MS", Arial;
+        }
+        h4{
+            text-align:left;
+            padding:10px;
+            font-size:18px;
+        }
+        .ui-content-p{
+            padding:20px;
+            line-height:25px;
+            font-size:15px;
+        }
+        .ui-signature{
+            padding:10px;
+            width:100%;
+            text-align:left;
+            margin:10px;
+            font-size:12px;
+            color:#03F;
+            font-style:oblique;
+        }
+        .ui-note-msg{
+            padding:20px;
+            font-size:12px;
+            color:#666666;
+        }
+        table.gridtable {
+            font-family: verdana,arial,sans-serif;
+            font-size:15px;
+            color:#333333;
+            border-width: 1px;
+            border-color: #666666;
+            border-collapse: collapse;
+        }
+        table.gridtable th {
+            border-width: 1px;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #dedede;
+        }
+        table.gridtable td {
+            border-width: 1px;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<h4>${emailCall}</h4>
+<div class="ui-content-p">${emailContent}</div>
+<div class="ui-content-p">${emailExcel}</div>
+<div class="ui-signature">
+本邮件内容由华为ACT本地应用程序发送，请勿直接回复该邮件，并请注意核实邮件内容。<br>
+您收到这封邮件，是由于您的邮件地址设定为发送对象或者抄送对象，如不希望收到该邮件，请联系相关人员取消发送。
+</div>
+<div class="ui-note-msg">
+邮件有程序自动发送.
+</div>
+</body>
+</html>
